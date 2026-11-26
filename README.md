@@ -20,6 +20,15 @@
 
 ---
 
+## Screenshots
+
+Captured from the live site (https://yousefkhames.github.io/kelma/).
+
+<p>
+  <img src="docs/screenshots/live-desktop.png" alt="kelma desktop view" width="640">
+  <img src="docs/screenshots/live-mobile.png" alt="kelma mobile view" width="200">
+</p>
+
 ## Why Kelma?
 
 Most vocabulary apps teach you words you will never say. Kelma's 240 words are picked from
