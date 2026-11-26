@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>كلمة | Kelma — إنجليزي بيفكر فيك</title>
+<meta name="description" content="كلمة (Kelma): مدرب مفردات إنجليزي للمصريين — تكرار متباعد، جمل من حياتنا، واختبارات سريعة. مجاني ويشتغل من المتصفح.">
+<meta name="theme-color" content="#17123b">
+<meta property="og:title" content="كلمة | Kelma — إنجليزي بيفكر فيك">
+<meta property="og:description" content="٢٤٠ كلمة إنجليزي من حياتنا اليومية، تكرار متباعد ذكي، واختبارات سريعة. مجاني ويشتغل من المتصفح.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/logo.svg" alt="شعار كلمة" class="brand-logo">
+    <span class="brand-name" data-i18n="appName">كلمة</span>
+  </div>
+  <button id="btn-speak-toggle" class="icon-btn" title="النطق" aria-label="تشغيل أو كتم النطق">
+    <span id="speak-icon">🔊</span>
+  </button>
+</header>
+
+<main id="app" class="app">
+
+  <!-- ══ HOME ══ -->
+  <section id="view-home" class="view active" aria-labelledby="home-title">
+    <div class="hero">
+      <p class="hero-kicker" data-i18n="heroKicker">مدرب المفردات المصري</p>
+      <h1 id="home-title" class="hero-title" data-i18n="heroTitle">كلمة كلمة…<br>وهتلاقي نفسك بتتكلم.</h1>
+      <p class="hero-sub" data-i18n="heroSub">٢٤٠ كلمة من حياتنا اليومية، بنظام تكرار ذكي بيجيب الكلمة قدامك بالظبط قبل ما تنساها.</p>
+    </div>
+
+    <div class="stat-row" id="stat-row">
+      <div class="stat-chip">
+        <span class="stat-num" id="stat-streak">٠</span>
+        <span class="stat-label" data-i18n="statStreak">يوم ورا بعض</span>
+        <span class="stat-emoji" aria-hidden="true">🔥</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-num" id="stat-due">٠</span>
+        <span class="stat-label" data-i18n="statDue">كلمة مستنية مراجعة</span>
+        <span class="stat-emoji" aria-hidden="true">⏰</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-num" id="stat-mastered">٠</span>
+        <span class="stat-label" data-i18n="statMastered">كلمة خلاص ثبتت</span>
+        <span class="stat-emoji" aria-hidden="true">🏆</span>
+      </div>
+    </div>
+
+    <button id="cta-study" class="cta">
+      <span class="cta-main" data-i18n="ctaStudy">ابدأ المراجعة</span>
+      <span class="cta-sub" id="cta-study-sub">جلسة النهارده جاهزة</span>
+      <span class="cta-arrow" aria-hidden="true">←</span>
+    </button>
+
+    <article class="wotd" id="wotd-card">
+      <div class="wotd-head">
+        <span class="wotd-badge" data-i18n="wotd">كلمة النهارده</span>
+        <button class="icon-btn small" id="wotd-speak" aria-label="اسمع الكلمة">🔊</button>
+      </div>
+      <h2 class="wotd-word" id="wotd-word" dir="ltr">—</h2>
+      <p class="wotd-pos" id="wotd-pos" dir="ltr">—</p>
+      <p class="wotd-ar" id="wotd-ar">—</p>
+      <p class="wotd-ex" id="wotd-ex" dir="ltr">—</p>
+      <p class="wotd-exar" id="wotd-exar">—</p>
+    </article>
+
+    <section class="home-section">
+      <h2 class="section-title" data-i18n="weekActivity">نشاطك الأسبوع ده</h2>
+      <div class="week-chart" id="week-chart" role="img" aria-label="رسم بياني لنشاط آخر ٧ أيام"></div>
+    </section>
+
+    <section class="home-section">
+      <h2 class="section-title" data-i18n="decksTitle">المجموعات</h2>
+      <div class="deck-list" id="deck-list"></div>
+    </section>
+  </section>
+
+  <!-- ══ STUDY ══ -->
+  <section id="view-study" class="view" aria-labelledby="study-title">
+    <div id="study-setup" class="study-setup">
+      <h2 id="study-title" class="section-title big" data-i18n="studyTitle">جلسة مراجعة</h2>
+      <p class="muted" id="study-summary">—</p>
+      <div class="setup-row">
+        <label for="session-size" data-i18n="sessionSize">حجم الجلسة</label>
+        <select id="session-size">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="30">30</option>
+        </select>
+      </div>
+      <button id="btn-start-session" class="cta">
+        <span class="cta-main" data-i18n="startSession">يلا بينا</span>
+        <span class="cta-arrow" aria-hidden="true">←</span>
+      </button>
+      <p class="muted tiny" data-i18n="studyHint">الكارت بيقلب بضغطة، وبعدين قيّم نفسك بصراحة — النظام بيحسب الميعاد الجاي على أساس تقييمك.</p>
+    </div>
+
+    <div id="study-session" class="study-session hidden">
+      <div class="session-progress">
+        <div class="session-bar"><div class="session-fill" id="session-fill"></div></div>
+        <span class="session-count" id="session-count">1 / 20</span>
+      </div>
+
+      <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="كارت الكلمة — دوس عشان تقلب">
+        <div class="flashcard-inner" id="flashcard-inner">
+          <div class="flash-face flash-front">
+            <span class="flash-tag" id="flash-status">جديدة</span>
+            <button class="icon-btn flash-speak" id="flash-speak" aria-label="اسمع الكلمة">🔊</button>
+            <h3 class="flash-word" id="flash-word" dir="ltr">—</h3>
+            <p class="flash-pos" id="flash-pos" dir="ltr">—</p>
+            <p class="flash-flip-hint" data-i18n="flipHint">دوس عشان تشوف المعنى</p>
+          </div>
+          <div class="flash-face flash-back">
+            <h3 class="flash-word small-word" id="flash-word-back" dir="ltr">—</h3>
+            <p class="flash-ar" id="flash-ar">—</p>
+            <div class="flash-example">
+              <p class="flash-ex" id="flash-ex" dir="ltr">—</p>
+              <p class="flash-exar" id="flash-exar">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grade-row hidden" id="grade-row">
+        <button class="grade g-again" data-grade="again"><span data-i18n="gradeAgain">لسه</span><small id="hint-again">10 دقايق</small></button>
+        <button class="grade g-hard" data-grade="hard"><span data-i18n="gradeHard">صعبة</span><small id="hint-hard">يوم</small></button>
+        <button class="grade g-good" data-grade="good"><span data-i18n="gradeGood">عرفتها</span><small id="hint-good">٣ أيام</small></button>
+        <button class="grade g-easy" data-grade="easy"><span data-i18n="gradeEasy">سهلة</span><small id="hint-easy">أسبوع</small></button>
+      </div>
+    </div>
+
+    <div id="study-done" class="study-done hidden">
+      <div class="done-emoji" aria-hidden="true">🎉</div>
+      <h2 class="section-title big" data-i18n="sessionDone">خلصت الجلسة!</h2>
+      <p class="muted" id="done-summary">—</p>
+      <div class="done-actions">
+        <button class="cta" id="btn-done-home"><span class="cta-main" data-i18n="backHome">ارجع للرئيسية</span></button>
+        <button class="ghost-btn" id="btn-done-quiz" data-i18n="tryQuiz">جرب اختبار سريع</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ QUIZ ══ -->
+  <section id="view-quiz" class="view" aria-labelledby="quiz-title">
+    <div id="quiz-setup" class="study-setup">
+      <h2 id="quiz-title" class="section-title big" data-i18n="quizTitle">اختبار سريع</h2>
+      <p class="muted" data-i18n="quizSub">١٠ أسئلة اختيار من متعدد من الكلمات اللي ذاكرتها.</p>
+      <div class="setup-row">
+        <label data-i18n="quizDir">الاتجاه</label>
+        <div class="seg" id="quiz-dir">
+          <button class="seg-btn active" data-dir="en2ar" data-i18n="dirEn2ar">إنجليزي ← عربي</button>
+          <button class="seg-btn" data-dir="ar2en" data-i18n="dirAr2en">عربي ← إنجليزي</button>
+        </div>
+      </div>
+      <button id="btn-start-quiz" class="cta">
+        <span class="cta-main" data-i18n="startQuiz">ابدأ الاختبار</span>
+        <span class="cta-arrow" aria-hidden="true">←</span>
+      </button>
+      <p class="muted tiny hidden" id="quiz-empty-note" data-i18n="quizEmpty">ذاكر شوية كلمات الأول عشان الاختبار يتعمل منهم.</p>
+    </div>
+
+    <div id="quiz-session" class="quiz-session hidden">
+      <div class="session-progress">
+        <div class="session-bar"><div class="session-fill" id="quiz-fill"></div></div>
+        <span class="session-count" id="quiz-count">1 / 10</span>
+      </div>
+      <div class="quiz-card">
+        <p class="quiz-q-label" id="quiz-q-label" data-i18n="quizQ">يعني إيه…</p>
+        <h3 class="quiz-prompt" id="quiz-prompt">—</h3>
+        <div class="quiz-options" id="quiz-options"></div>
+      </div>
+      <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+    </div>
+
+    <div id="quiz-done" class="study-done hidden">
+      <div class="done-emoji" id="quiz-emoji" aria-hidden="true">🏅</div>
+      <h2 class="section-title big" id="quiz-score">—</h2>
+      <p class="muted" id="quiz-verdict">—</p>
+      <div class="done-actions">
+        <button class="cta" id="btn-quiz-again"><span class="cta-main" data-i18n="quizAgain">اختبار تاني</span></button>
+        <button class="ghost-btn" id="btn-quiz-home" data-i18n="backHome">ارجع للرئيسية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WORDS ══ -->
+  <section id="view-words" class="view" aria-labelledby="words-title">
+    <h2 id="words-title" class="section-title big" data-i18n="wordsTitle">كل الكلمات</h2>
+    <div class="words-tools">
+      <input type="search" id="word-search" class="search-input" data-i18n-ph="searchPh" placeholder="دوّر على كلمة…">
+      <div class="chip-row" id="deck-chips"></div>
+    </div>
+    <button class="ghost-btn wide" id="btn-add-word" data-i18n="addWord">＋ ضيف كلمة من عندك</button>
+    <form id="add-word-form" class="add-form hidden">
+      <input type="text" id="aw-en" dir="ltr" data-i18n-ph="awEn" placeholder="الكلمة بالإنجليزي" required>
+      <input type="text" id="aw-ar" data-i18n-ph="awAr" placeholder="المعنى بالعربي" required>
+      <input type="text" id="aw-ex" dir="ltr" data-i18n-ph="awEx" placeholder="جملة إنجليزي (اختياري)">
+      <input type="text" id="aw-exar" data-i18n-ph="awExAr" placeholder="ترجمة الجملة (اختياري)">
+      <div class="add-form-actions">
+        <button type="submit" class="cta small-cta"><span class="cta-main" data-i18n="awSave">حفظ</span></button>
+        <button type="button" class="ghost-btn" id="aw-cancel" data-i18n="awCancel">إلغاء</button>
+      </div>
+    </form>
+    <ul class="word-list" id="word-list"></ul>
+    <p class="muted tiny center" id="word-count">—</p>
+  </section>
+
+  <!-- ══ SETTINGS ══ -->
+  <section id="view-settings" class="view" aria-labelledby="settings-title">
+    <h2 id="settings-title" class="section-title big" data-i18n="settingsTitle">الإعدادات</h2>
+
+    <div class="settings-card">
+      <h3 data-i18n="dailyGoal">كلمات جديدة كل يوم</h3>
+      <div class="seg" id="goal-seg">
+        <button class="seg-btn" data-goal="5">5</button>
+        <button class="seg-btn active" data-goal="10">10</button>
+        <button class="seg-btn" data-goal="20">20</button>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <h3 data-i18n="uiLang">لغة الواجهة</h3>
+      <div class="seg" id="lang-seg">
+        <button class="seg-btn active" data-lang="ar">عربي</button>
+        <button class="seg-btn" data-lang="en">English</button>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <h3 data-i18n="dataTitle">بياناتك</h3>
+      <p class="muted tiny" data-i18n="dataNote">تقدمك محفوظ على المتصفح ده بس (localStorage). مفيش حسابات ومفيش سيرفر.</p>
+      <div class="settings-actions">
+        <button class="ghost-btn" id="btn-export" data-i18n="exportBtn">تنزيل نسخة احتياطية</button>
+        <label class="ghost-btn file-label" for="import-file" data-i18n="importBtn">رفع نسخة احتياطية</label>
+        <input type="file" id="import-file" accept="application/json" hidden>
+        <button class="ghost-btn danger" id="btn-reset" data-i18n="resetBtn">مسح كل التقدم</button>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <h3 data-i18n="aboutTitle">عن كلمة</h3>
+      <p class="muted tiny" data-i18n="aboutBody">كلمة مدرب مفردات إنجليزي مجاني للمصريين: ٢٤٠ كلمة وجملة من حياتنا، تكرار متباعد ذكي (SM-2 مبسّط)، اختبارات، ونطق بالمتصفح. شغال ١٠٠٪ على جهازك — من غير نت بعد أول تحميل، ومن غير ما أي حاجة تتبعت لأي سيرفر.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottomnav" aria-label="التنقل الرئيسي">
+  <button class="nav-btn active" data-view="home"><span class="nav-ico" aria-hidden="true">🏠</span><span data-i18n="navHome">الرئيسية</span></button>
+  <button class="nav-btn" data-view="study"><span class="nav-ico" aria-hidden="true">🧠</span><span data-i18n="navStudy">ذاكر</span></button>
+  <button class="nav-btn" data-view="quiz"><span class="nav-ico" aria-hidden="true">⚡</span><span data-i18n="navQuiz">اختبار</span></button>
+  <button class="nav-btn" data-view="words"><span class="nav-ico" aria-hidden="true">📖</span><span data-i18n="navWords">الكلمات</span></button>
+  <button class="nav-btn" data-view="settings"><span class="nav-ico" aria-hidden="true">⚙️</span><span data-i18n="navSettings">إعدادات</span></button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/words.js"></script>
+<script src="js/srs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

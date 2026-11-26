@@ -1,0 +1,14 @@
+{
+  "name": "Kelma — كلمة",
+  "short_name": "Kelma",
+  "description": "English vocabulary trainer for Egyptians with spaced repetition.",
+  "start_url": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#17123b",
+  "theme_color": "#17123b",
+  "icons": [
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

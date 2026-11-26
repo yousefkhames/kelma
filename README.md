@@ -1,0 +1,79 @@
+<p align="center">
+  <img src="assets/logo.svg" width="110" alt="Kelma logo">
+</p>
+
+<h1 align="center">كلمة · Kelma</h1>
+
+<p align="center">
+  <b>English vocabulary trainer for Egyptians.</b><br>
+  240 everyday words with Egyptian Arabic meanings, real-life example sentences,<br>
+  and spaced repetition that shows you each word right before you forget it.
+</p>
+
+<p align="center">
+  <a href="https://yousefkhames.github.io/kelma/"><b>▶ Try it live</b></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#tech">Tech</a> ·
+  <a href="#honest-limits">Limits</a> ·
+  <a href="LICENSE">MIT License</a>
+</p>
+
+---
+
+## Why Kelma?
+
+Most vocabulary apps teach you words you will never say. Kelma's 240 words are picked from
+Egyptian daily life — the metro, the office, koshari, the wifi going down — and every English
+example comes with its Egyptian Arabic translation, so the meaning lands the first time.
+
+Review is driven by a simplified SM-2 spaced-repetition algorithm: grade each card honestly
+(لسه / صعبة / عرفتها / سهلة) and Kelma schedules the next review at the moment your memory
+of it is about to fade.
+
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/home.png" width="230" alt="Home — word of the day, streak, decks">
+  <img src="screenshots/study.png" width="230" alt="Study — flashcard review">
+  <img src="screenshots/quiz.png" width="230" alt="Quiz — multiple choice">
+</p>
+
+## Features
+
+- 🃏 **Spaced repetition (SM-2 simplified)** — learning steps (1 → 3 days), ease factor, lapses, mastery at 21+ day intervals.
+- 📚 **240 words in 8 decks** — basics, work, travel, food, tech, feelings, study, daily life. Every word has a part of speech, CEFR level, an English example and its Egyptian Arabic translation.
+- ⚡ **Quick quizzes** — 10 multiple-choice questions, both directions (EN→AR and AR→EN), distractors picked from the same deck.
+- 🔥 **Streak + weekly activity chart** — your last 7 days at a glance.
+- 🌅 **Word of the day** — a fresh word every day.
+- 🔊 **Browser pronunciation** — hear every word via the built-in speech synthesizer. One tap mutes it.
+- ✏️ **Your own words** — add personal vocabulary; it joins the same review system.
+- 🔁 **Backup & restore** — export your progress as JSON, import it on another device.
+- 🌍 **Arabic (RTL) and English UI** — one tap switches the interface language.
+- 📱 **Mobile-first, installable-feeling** — designed for the phone in your pocket.
+
+## Tech
+
+| Layer | Choice |
+| --- | --- |
+| App | Vanilla HTML/CSS/JS — zero frameworks, zero build step |
+| Data | 240-word bank in `data/words.js`, validated by tests |
+| Engine | Simplified SM-2 in `js/srs.js` — pure functions, shared between browser and Node |
+| Storage | `localStorage` only — no accounts, no server, works offline after first load |
+| Tests | `node tests/run.js` — 66 assertions over the word bank, scheduler, streak, quizzes |
+| Hosting | GitHub Pages (static demo host) |
+
+```bash
+# run the tests
+node tests/run.js
+```
+
+## Honest limits
+
+- **Progress lives in one browser.** Data is stored in `localStorage` on your device; there is no sync between devices and no account system. Clearing browser data erases progress (use the backup export first).
+- **GitHub Pages is a demo host.** The live link is great for trying and showing the app, not a production service with uptime guarantees.
+- **Pronunciation quality depends on your browser's** built-in voices; there is no recorded audio.
+- The word bank is fixed at 240 curated words plus whatever you add yourself — it is a starter set, not a dictionary.
+
+## License
+
+[MIT](LICENSE) © 2026 Yousef Khames
