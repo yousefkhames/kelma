@@ -45,7 +45,7 @@ of it is about to fade.
 - ⚡ **Quick quizzes** — 10 multiple-choice questions, both directions (EN→AR and AR→EN), distractors picked from the same deck.
 - 🔥 **Streak + weekly activity chart** — your last 7 days at a glance.
 - 🌅 **Word of the day** — a fresh word every day.
-- 🔊 **Real pronunciation audio** — all 240 words and all 240 example sentences ship as bundled neural-TTS audio (Microsoft Edge voice `en-US-AriaNeural`, generated with `scripts/gen-audio.py`), played offline after first load. Words you add yourself fall back to your device's speech synthesizer. One tap mutes it.
+- 🔊 **Real pronunciation audio** — all 240 words and all 240 example sentences ship as bundled speech audio (Gemini text-to-speech voice Kore; `scripts/gen-audio.py` is the legacy edge-tts script), played offline after first load. Words you add yourself fall back to your device's speech synthesizer. One tap mutes it.
 - ✏️ **Your own words** — add personal vocabulary; it joins the same review system.
 - 🔁 **Backup & restore** — export your progress as JSON, import it on another device.
 - 🌍 **Arabic (RTL) and English UI** — one tap switches the interface language.
@@ -71,7 +71,7 @@ node tests/run.js
 
 - **Progress lives in one browser.** Data is stored in `localStorage` on your device; there is no sync between devices and no account system. Clearing browser data erases progress (use the backup export first).
 - **GitHub Pages is a demo host.** The live link is great for trying and showing the app, not a production service with uptime guarantees.
-- **The audio is synthetic, not a human recording.** It is a neural text-to-speech voice (one US English voice, so no UK accent option). It is much more consistent than device voices but can still mispronounce rare words. Custom words you add use your device's built-in voice. The audio adds about 5 MB to the repo and is cached in the background on first visit. The voice comes from Microsoft's free Edge read-aloud service; check its terms before any commercial use.
+- **The audio is synthetic, not a human recording.** It is a neural text-to-speech voice (one US English voice, so no UK accent option). It is much more consistent than device voices but can still mispronounce rare words. Custom words you add use your device's built-in voice. The audio adds about 5 MB to the repo and is cached in the background on first visit. The clips come from a Gemini text-to-speech voice and have not been checked by a native English speaker; check the provider's terms before commercial use.
 - The word bank is fixed at 240 curated words plus whatever you add yourself — it is a starter set, not a dictionary.
 
 ## License
