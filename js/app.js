@@ -127,13 +127,28 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
-  function speak(text) {
-    if (state.settings.muted || !('speechSynthesis' in window)) return;
+  // Plays bundled neural-TTS audio (audio/<id>.mp3 = word, audio/<id>x.mp3 = example sentence).
+  // Falls back to the device speech synthesizer for custom words or if the file fails to load.
+  let curAudio = null;
+  function deviceSpeak(text) {
+    if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
     u.rate = 0.92;
     window.speechSynthesis.speak(u);
+  }
+  function speak(text, id) {
+    if (state.settings.muted) return;
+    if (curAudio) { curAudio.pause(); curAudio = null; }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    const bundled = id && KELMA_WORDS.some((w) => w.id === id.replace(/x$/, ''));
+    if (!bundled || typeof Audio === 'undefined') return deviceSpeak(text);
+    const a = new Audio('audio/' + id + '.mp3');
+    curAudio = a;
+    a.onerror = () => { if (curAudio === a) deviceSpeak(text); };
+    const p = a.play();
+    if (p && p.catch) p.catch((err) => { if (err && err.name !== 'AbortError' && curAudio === a) deviceSpeak(text); });
   }
 
   // deterministic daily index
@@ -176,7 +191,8 @@
     $('wotd-ar').textContent = w.ar;
     $('wotd-ex').textContent = w.ex;
     $('wotd-exar').textContent = w.exAr;
-    $('wotd-speak').onclick = () => speak(w.en);
+    $('wotd-speak').onclick = () => speak(w.en, w.id);
+    $('wotd-speak-ex').onclick = () => speak(w.ex, w.id + 'x');
 
     renderWeek();
     renderDecks();
@@ -271,7 +287,8 @@
     $('flash-exar').textContent = item.word.exAr;
     $('flashcard').classList.remove('flipped');
     hide($('grade-row'));
-    $('flash-speak').onclick = (e) => { e.stopPropagation(); speak(item.word.en); };
+    $('flash-speak').onclick = (e) => { e.stopPropagation(); speak(item.word.en, item.word.id); };
+    $('flash-speak-ex').onclick = (e) => { e.stopPropagation(); speak(item.word.ex, item.word.id + 'x'); };
   }
 
   function flipCard() {
@@ -433,7 +450,7 @@
       sp.className = 'icon-btn';
       sp.textContent = '🔊';
       sp.setAttribute('aria-label', 'اسمع ' + w.en);
-      sp.onclick = () => speak(w.en);
+      sp.onclick = () => speak(w.en, w.id);
       li.append(sp);
       ul.append(li);
     }
@@ -553,7 +570,7 @@
       save();
       $('speak-icon').textContent = state.settings.muted ? '🔇' : '🔊';
       toast(state.settings.muted ? t('muted') : t('unmuted'));
-      if (state.settings.muted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (state.settings.muted) { if (curAudio) { curAudio.pause(); curAudio = null; } if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
     };
     $('btn-export').onclick = exportBackup;
     $('import-file').onchange = importBackup;

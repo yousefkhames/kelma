@@ -341,3 +341,5 @@ select {
 @media (prefers-reduced-motion: reduce) {
   .flashcard-inner, .view, .session-fill { transition: none; }
 }
+
+#wotd-speak-ex, #flash-speak-ex { width: auto; padding: 0 10px; margin-top: 4px; font-size: .8rem; }
