@@ -22,7 +22,7 @@
 
 ## Screenshots
 
-Captured from the live site (https://yousefkhames.github.io/kelma/).
+Captured from the live site (https://yousefkhames.github.io/kelma/) with sample demo content entered for the screenshot. It is not real user data.
 
 <p>
   <img src="docs/screenshots/live-desktop.png" alt="kelma desktop view" width="640">
